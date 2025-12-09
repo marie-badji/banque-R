@@ -1,0 +1,16 @@
+# Common configuration shared between all applications
+configserver:
+  name: Docker JHipster Registry
+  status: Connected to the JHipster Registry running in Docker
+
+jhipster:
+  security:
+    authentication:
+      jwt:
+        # secret key which should be base64 encoded and changed in production
+        base64-secret: MmY0ZmYwZjg4NWMyYjY0ZWJmYzNjNjJlZjE1N2QzNDkwODRlMGYxZWQxNDgwNGViZmFiZGQxZjVmYzBiNWIxOTA4YmI2NDJiNGFmYWQ3NzNkNGI5N2UyOTAzODA5ZmQyMjBmNjQ5MDY2NzM0ZTIwMmU1ZTk0NDEwMTcyNTU0Zjg=
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://admin:${jhipster.registry.password}@localhost:8761/eureka/
