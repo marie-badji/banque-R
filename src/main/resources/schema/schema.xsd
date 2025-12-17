@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://www.service/banksequestre"
+           xmlns:tns="http://www.service/banksequestre"
+           elementFormDefault="qualified">
+
+  <!-- ==========================
+       VERIFY BANK ACCOUNT
+       ========================== -->
+  <xs:element name="VerifyBankAccountRequest">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="accountNumber" type="xs:string"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="VerifyBankAccountResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="valid" type="xs:boolean"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+
+  <!-- ==========================
+       GET BANK BALANCE
+       ========================== -->
+  <xs:element name="GetBankAccountBalanceRequest">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="accountNumber" type="xs:string"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="GetBankAccountBalanceResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="balance" type="xs:double"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+
+  <!-- ==========================
+       DEBIT BANK ACCOUNT
+       ========================== -->
+  <xs:element name="DebitBankAccountRequest">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="accountNumber" type="xs:string"/>
+        <xs:element name="amount" type="xs:double"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="DebitBankAccountResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="success" type="xs:boolean"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+
+  <!-- ==========================
+       CREDIT BANK ACCOUNT
+       ========================== -->
+  <xs:element name="CreditBankAccountRequest">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="accountNumber" type="xs:string"/>
+        <xs:element name="amount" type="xs:double"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="CreditBankAccountResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="success" type="xs:boolean"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+
+  <!-- ==========================
+       LINK BANK ACCOUNT TO WALLET
+       ========================== -->
+  <xs:element name="LinkBankToWalletRequest">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="accountNumber" type="xs:string"/>
+        <xs:element name="walletId" type="xs:string"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="LinkBankToWalletResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="success" type="xs:boolean"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>
